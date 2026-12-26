@@ -17,6 +17,7 @@
 <script>
 const SHEET = 'https://docs.google.com/spreadsheets/d/1nz7qPaIHQy0-vTx1xkdG2lk6y1dfmxPdySGfJvz3AjY/gviz/tq?tqx=out:csv&headers=1';            // 예: https://docs.google.com/spreadsheets/d/e/XXXX/pub?output=csv
 const REFRESH_SEC = 90;      // 시트를 다시 읽는 간격(초)
+const DEFAULT_RANK = '172';  // 시트에 '순위' 칸이 있으면 그 숫자를 쓴다
 const DEFAULT_FOOT = '입실 17:00 · 퇴실 13:00 · 불멍 1시간';
 const DEFAULT_MSG = '오늘 연월은 오직 {name}님을 위해<br>비워 두었어요. 본채도, 별채도, 마당도<br>모두 편히 누리시며 천천히 쉬어 가세요.';
 const EMPTY_MSG = '경주 불국사 곁, 하루 한 팀만 머무는 한옥이에요.<br>본채도, 별채도, 마당도<br>모두 편히 누리시며 천천히 쉬어 가세요.';
@@ -64,6 +65,9 @@ body.a .va,body.b .vb{display:block}
 .vb .msg{font-size:46px;line-height:1.95}
 .vb .info{margin-top:110px;font-size:34px;color:#7a6a58;line-height:1.8}
 .vb .info .date{font-weight:500;color:#3a2f26}
+.vb .msg{color:#7a4a28;font-weight:500}.vb .welcome{margin-top:90px}.vb .info{margin-top:64px;font-size:30px}
+.vb .ig{display:flex;align-items:center;gap:30px;margin-top:88px;color:#7a6a58;font-size:27px;line-height:1.6;letter-spacing:1px}
+.vb .ig .qr svg{display:block;width:120px;height:120px}.vb .ig .id{display:flex;align-items:center;gap:12px;font-size:25px;letter-spacing:.5px}.vb .ig .mk{width:28px;height:28px}
 /* 이름 없을 때 */
 .noname .name small{display:none}
 /* 이름이 길면 글씨를 줄인다 */
@@ -93,7 +97,8 @@ body.a .va,body.b .vb{display:block}
    <div class="welcome">Welcome,</div>
    <div class="name"><span class="n"></span><small>님</small></div>
    <div class="rule"></div>
-   <div class="msg"></div>
+   <div class="msg"></div><div class="ig serif"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#5c4a3b" d="M0 0.5h7m1 0h1m2 0h3m2 0h1m1 0h3m1 0h7M0 1.5h1m5 0h1m1 0h4m1 0h1m2 0h1m3 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m4 0h4m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h3m1 0h4m2 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m7 0h1m2 0h4m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m2 0h1m2 0h2M0 8.5h1m1 0h2m1 0h3m6 0h2m1 0h2m3 0h1m2 0h1m1 0h2M2 9.5h2m1 0h1m6 0h1m1 0h1m1 0h9m3 0h1M0 10.5h2m1 0h1m1 0h2m2 0h1m2 0h2m2 0h3m3 0h3m1 0h2M0 11.5h2m7 0h3m1 0h3m2 0h2m1 0h4m3 0h1M0 12.5h1m1 0h2m1 0h2m4 0h4m1 0h3m6 0h2M0 13.5h1m4 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m2 0h2m2 0h3M0 14.5h1m2 0h2m1 0h1m1 0h2m4 0h1m2 0h3m1 0h1m1 0h2m1 0h3M0 15.5h2m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h4m2 0h1M1 16.5h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h1M3 17.5h1m4 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h3M0 18.5h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h5m1 0h2m1 0h1m2 0h1M3 19.5h3m2 0h2m4 0h1m2 0h1m1 0h1m1 0h2m3 0h1M1 20.5h1m1 0h2m1 0h1m1 0h1m2 0h1m4 0h11M8 21.5h2m1 0h3m2 0h1m1 0h1m1 0h1m3 0h5M0 22.5h7m1 0h1m3 0h2m3 0h4m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h2m3 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m3 0h4m1 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h4m2 0h3m2 0h2m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m3 0h1m4 0h3m1 0h1m1 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1M0 28.5h7m1 0h2m4 0h1m1 0h1m1 0h3m4 0h1m1 0h1"/></svg>
+</div><div>네이버 <span class="rank">172</span>등 감성숙소를<br>기어이 찾아낸 분의 증거 사진<div class="id"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="#7a6a58" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.4" cy="6.6" r="1" fill="#7a6a58" stroke="none"/></svg>@re.stay_yeonwol</div></div></div>
    <div class="info serif"><div class="date"></div><div class="f"></div></div>
   </div>
  </section>
@@ -124,6 +129,7 @@ function show(d){
  const msg=name?(custom?esc(custom).replace(/\n|\\n|\//g,'<br>'):DEFAULT_MSG).replaceAll('{name}',esc(name)):EMPTY_MSG;
  document.querySelectorAll('.msg').forEach(e=>e.innerHTML=msg);
  document.querySelectorAll('.date').forEach(e=>{e.textContent=d['날짜']||'';e.style.display=d['날짜']?'':'none'});
+ document.querySelectorAll('.rank').forEach(e=>e.textContent=(d['순위']||'').replace(/[^0-9]/g,'')||DEFAULT_RANK);
  document.querySelectorAll('.f').forEach(e=>e.textContent=d['아래줄']||DEFAULT_FOOT);
 }
 
@@ -144,6 +150,14 @@ async function load(){
 }
 const c0=cached();show(c0||{});load();
 setInterval(load,REFRESH_SEC*1000);
+// 매일 새벽 4시대에 한 번 스스로 새로 연다 (디자인을 바꾸면 다음 날 저절로 적용). 인터넷이 될 때만, Safari 전체 화면일 때는 건너뜀
+const BORN=Date.now();
+async function nightly(){
+ if(new Date().getHours()!==4||Date.now()-BORN<2*3600*1000)return;
+ if(document.fullscreenElement||document.webkitFullscreenElement)return;
+ try{const r=await fetch(location.href,{cache:'no-store'});if(r.ok)location.reload()}catch(e){}
+}
+setInterval(nightly,10*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});  // 멜론 갔다 돌아오면 바로 새로 읽기
 
 // Safari로 열렸을 때(단축어 자동화): 화면을 한 번 누르면 전체 화면
